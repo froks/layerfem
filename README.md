@@ -58,3 +58,7 @@ the very highest value at a sharp corner or support edge depends on the mesh.
 ## Tests
 
     uv run pytest
+
+## License
+
+MIT, see [LICENSE](LICENSE). The bundled [three.js](https://threejs.org) is also MIT licensed.
