@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LayerFEM</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports": {"three": "./vendor/three.module.js"}}</script>
+</head>
+<body>
+<aside>
+  <header><h1>LayerFEM</h1><button id="open">Open file</button>
+    <input type="file" id="file" accept=".gcode,.gco,.g,.3mf,.stl" hidden></header>
+
+  <section id="part" hidden>
+    <h2 id="part-name"></h2>
+    <p id="part-info" class="quiet"></p>
+    <label class="row">Element size (mm)
+      <input type="number" id="element" min="0.2" max="10" step="0.1"></label>
+    <p id="part-mesh" class="quiet"></p>
+  </section>
+
+  <section id="stl" hidden>
+    <h2>Slice this STL</h2>
+    <p class="quiet" id="stl-info"></p>
+    <label class="row">Profile <select id="s-process"></select></label>
+    <label class="row">Filament <select id="s-filament"></select></label>
+    <label class="row">Infill (%) <input type="number" id="s-infill" min="0" max="100" value="15"></label>
+    <label class="row">Pattern <select id="s-pattern"></select></label>
+    <label class="row">Walls <input type="number" id="s-walls" min="1" max="20" value="2"></label>
+    <button id="slice" class="primary">Slice</button>
+  </section>
+
+  <section id="setup" hidden>
+    <h2>Supports and forces</h2>
+    <div id="items"></div>
+    <div class="buttons"><button id="add-fixed">Add support</button><button id="add-force">Add force</button></div>
+  </section>
+
+  <section id="material" hidden>
+    <h2>Material</h2>
+    <label class="row">Preset <select id="preset"></select></label>
+    <details><summary>Stiffness and strength</summary><div id="props"></div>
+      <p class="quiet">Presets are typical values. Your filament and settings can differ by 30 % or more.</p></details>
+  </section>
+
+  <section id="run" hidden><button id="solve" class="primary">Analyze</button></section>
+  <p id="message" role="alert" hidden></p>
+  <section id="result" hidden aria-live="polite"></section>
+</aside>
+
+<main id="view">
+  <div id="empty"><p><strong>Drop a G-code file here</strong></p>
+    <p>Sliced .gcode or .gcode.3mf. An STL is sliced first.</p></div>
+  <div id="toolbar" hidden>
+    <label>Color by <select id="color"></select></label>
+    <label id="cut-label">Show up to <input type="range" id="cut" min="0" max="1" step="any" value="1"> <output id="cut-out"></output></label>
+    <label id="hide-label" hidden>Hide below <input type="range" id="hide" min="0" max="0.95" step="0.01" value="0"> <output id="hide-out"></output></label>
+    <label id="warp-label" hidden>Bending <input type="range" id="warp" min="0" max="1" step="0.01" value="0"> <output id="warp-out"></output></label>
+  </div>
+  <div id="legend" hidden></div>
+  <div id="tip" hidden></div>
+  <div id="busy" hidden><span id="busy-text"></span></div>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>

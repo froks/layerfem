@@ -1,0 +1,46 @@
+:root { color-scheme: light; --page:#f9f9f9; --surface:#fff; --ink:#191919; --ink2:#666; --line:#dcdcdc;
+  --accent:#1b64be; --accent-ink:#fff; --bad:#b92627; --fixed:#6a4ce2; --force:#c77f00; }
+@media (prefers-color-scheme: dark) { :root { color-scheme: dark; --page:#0f0f0f; --surface:#191919; --ink:#efefef;
+  --ink2:#9c9c9c; --line:#353535; --accent:#338ced; --accent-ink:#0b0b0b; --bad:#eb6263; --fixed:#9887ef; --force:#f2a600; } }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin:0; height:100vh; display:flex; font:14px/1.45 system-ui,sans-serif; color:var(--ink); background:var(--page); }
+aside { width:330px; flex:none; overflow-y:auto; background:var(--surface); border-right:1px solid var(--line); padding-bottom:24px; }
+aside > header { display:flex; align-items:center; justify-content:space-between; padding:14px 16px; }
+h1 { font-size:17px; margin:0; } h2 { font-size:14px; margin:0 0 8px; overflow-wrap:anywhere; }
+section { padding:14px 16px; border-top:1px solid var(--line); }
+p { margin:6px 0; } .quiet { color:var(--ink2); font-size:13px; }
+.row { display:flex; align-items:center; justify-content:space-between; gap:10px; margin:6px 0; }
+input,select,button { font:inherit; color:inherit; }
+input[type=number],select { background:var(--page); border:1px solid var(--line); border-radius:6px; padding:4px 6px; }
+.row input[type=number] { width:90px; } .row select { width:190px; }
+button { background:var(--surface); border:1px solid var(--line); border-radius:6px; padding:5px 11px; cursor:pointer; }
+button:hover { border-color:var(--ink2); } button:disabled { opacity:.5; cursor:default; }
+button.primary { background:var(--accent); color:var(--accent-ink); border-color:var(--accent); width:100%; padding:8px; font-weight:600; }
+:focus-visible { outline:2px solid var(--accent); outline-offset:1px; }
+.buttons { display:flex; gap:8px; margin-top:8px; }
+.item { border:1px solid var(--line); border-radius:8px; padding:9px 10px; margin-bottom:8px; }
+.item.active { border-color:var(--accent); }
+.item .head { display:flex; align-items:center; gap:8px; } .item .head strong { flex:1; }
+.dot { width:10px; height:10px; border-radius:50%; flex:none; }
+.seg { display:flex; } .seg button { border-radius:0; flex:1; } .seg button:first-child { border-radius:6px 0 0 6px; }
+.seg button:last-child { border-radius:0 6px 6px 0; margin-left:-1px; } .seg [aria-pressed=true] { background:var(--accent); color:var(--accent-ink); }
+.vec input { width:62px !important; }
+details { margin-top:8px; } summary { cursor:pointer; color:var(--ink2); }
+#message { margin:0; padding:10px 16px; color:var(--bad); }
+.verdict { font-size:20px; font-weight:650; margin:0 0 4px; } #result dl { display:grid; grid-template-columns:auto auto; gap:3px 12px; margin:10px 0; }
+#result dt { color:var(--ink2); } #result dd { margin:0; text-align:right; font-variant-numeric:tabular-nums; }
+main { position:relative; flex:1; min-width:0; overflow:hidden; } main canvas { display:block; }
+main.drop::after { content:""; position:absolute; inset:8px; border:2px dashed var(--accent); border-radius:10px; pointer-events:none; }
+#empty { position:absolute; inset:0; display:grid; place-content:center; text-align:center; color:var(--ink2); pointer-events:none; }
+#empty strong { color:var(--ink); font-size:18px; }
+#toolbar { position:absolute; top:12px; left:12px; right:12px; display:flex; flex-wrap:wrap; gap:6px 18px; width:fit-content; max-width:calc(100% - 24px);
+  background:var(--surface); border:1px solid var(--line); border-radius:8px; padding:7px 12px; }
+#toolbar label { display:flex; align-items:center; gap:7px; } #toolbar input { width:100px; } output { font-variant-numeric:tabular-nums; min-width:52px; }
+#legend,#tip { position:absolute; background:var(--surface); border:1px solid var(--line); border-radius:8px; padding:9px 12px; font-size:13px; pointer-events:none; }
+#legend { left:12px; bottom:12px; } #legend .bar { width:240px; height:12px; border-radius:3px; margin:6px 0 3px; }
+#legend .ticks { display:flex; justify-content:space-between; font-variant-numeric:tabular-nums; }
+#legend .key { display:flex; align-items:center; gap:7px; } #legend .key i { width:12px; height:12px; border-radius:3px; }
+#tip { white-space:nowrap; }
+#busy { position:absolute; inset:0; display:grid; place-content:center; background:color-mix(in srgb,var(--page) 65%,transparent); font-weight:600; }
+@media (max-width:760px) { body { flex-direction:column; height:auto; } aside { width:100%; order:2; } main { height:62vh; flex:none; } }

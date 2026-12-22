@@ -1,0 +1,19 @@
+[project]
+name = "layerfem"
+version = "0.1.0"
+description = "Structural analysis of FDM prints, straight from the G-code"
+requires-python = ">=3.11"
+dependencies = [
+  "numpy", "scipy", "numba", "pyamg",
+  "fastapi", "uvicorn", "python-multipart",
+]
+
+[project.scripts]
+layerfem = "layerfem.__main__:main"
+
+[dependency-groups]
+dev = ["pytest", "httpx"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
