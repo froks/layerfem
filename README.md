@@ -7,6 +7,8 @@ Finds out where a 3D print will break, from its G-code. You mark where the part
 is held and where it is loaded; LayerFEM computes the stress in every printed
 strand and shows how close each one is to failing.
 
+![A PETG hammer latch, held at the top and pushed down on its arm. The strands where the arm meets the neck are brightest, and a ring marks the spot where layers would separate first.](docs/screenshot.png)
+
 ## Run
 
     uv sync
